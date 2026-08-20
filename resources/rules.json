@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "_comment": "안전 태그 규칙 (plan §7, FR-023~FR-025). 코드가 아니라 데이터이므로 앱을 다시 빌드하지 않고 수정할 수 있다. 사용자가 %APPDATA%\\reduce-capacity\\rules.json 에 파일을 두면 그쪽이 우선한다. grade 우선순위는 protected > reclaimable > caution 이고, 같은 등급 안에서는 더 구체적인(긴) 패턴이 이긴다.",
+
+  "rules": [
+    {
+      "id": "drive-root",
+      "match": { "type": "maxDepth", "value": 1 },
+      "grade": "protected",
+      "label": "보호됨",
+      "explain": "드라이브 루트와 최상위 폴더는 삭제할 수 없습니다. 안쪽으로 들어가서 개별 폴더를 정리하세요."
+    },
+    {
+      "id": "windows-root",
+      "match": { "type": "path", "value": "C:\\Windows" },
+      "grade": "protected",
+      "label": "보호됨",
+      "explain": "운영체제 폴더입니다. 삭제하면 Windows가 부팅되지 않습니다."
+    },
+    {
+      "id": "program-files",
+      "match": { "type": "path", "value": "C:\\Program Files" },
+      "grade": "protected",
+      "label": "보호됨",
+      "explain": "설치된 프로그램이 들어 있습니다. 지우려면 설정의 앱 제거를 이용하세요."
+    },
+    {
+      "id": "program-files-x86",
+      "match": { "type": "path", "value": "C:\\Program Files (x86)" },
+      "grade": "protected",
+      "label": "보호됨",
+      "explain": "설치된 프로그램이 들어 있습니다. 지우려면 설정의 앱 제거를 이용하세요."
+    },
+    {
+      "id": "programdata-microsoft",
+      "match": { "type": "path", "value": "C:\\ProgramData\\Microsoft" },
+      "grade": "protected",
+      "label": "보호됨",
+      "explain": "Windows 구성 요소가 사용하는 폴더입니다."
+    },
+    {
+      "id": "appdata-roaming-microsoft",
+      "match": { "type": "glob", "value": "C:\\Users\\*\\AppData\\Roaming\\Microsoft" },
+      "grade": "protected",
+      "label": "보호됨",
+      "explain": "사용자 프로필 설정이 들어 있습니다. 지우면 프로그램 설정이 초기화됩니다."
+    },
+    {
+      "id": "user-home",
+      "match": { "type": "exact", "value": "C:\\Users\\*" },
+      "grade": "protected",
+      "label": "보호됨",
+      "explain": "사용자 폴더 자체는 삭제할 수 없습니다. 안쪽 폴더를 개별적으로 정리하세요."
+    },
+    {
+      "id": "winsxs",
+      "match": { "type": "path", "value": "C:\\Windows\\WinSxS" },
+      "grade": "protected",
+      "label": "보호됨",
+      "explain": "Windows 구성 요소 저장소입니다. 같은 파일을 여러 번 세기 때문에 표시된 크기가 실제보다 큽니다. 정리는 디스크 정리의 Windows 업데이트 정리 항목을 이용하세요."
+    },
+
+    {
+      "id": "node-modules",
+      "match": { "type": "basename", "value": "node_modules" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "npm install 로 언제든 다시 받을 수 있습니다. 인터넷 연결이 필요합니다."
+    },
+    {
+      "id": "pycache",
+      "match": { "type": "basename", "value": "__pycache__" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "파이썬이 만든 컴파일 캐시입니다. 다음 실행 때 자동으로 다시 생성됩니다."
+    },
+    {
+      "id": "venv-dot",
+      "match": { "type": "basename", "value": ".venv" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "파이썬 가상 환경입니다. requirements.txt 가 있으면 다시 만들 수 있지만, 없다면 설치 목록을 잃습니다."
+    },
+    {
+      "id": "venv",
+      "match": { "type": "basename", "value": "venv" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "파이썬 가상 환경입니다. requirements.txt 가 있으면 다시 만들 수 있지만, 없다면 설치 목록을 잃습니다."
+    },
+    {
+      "id": "pytest-cache",
+      "match": { "type": "basename", "value": ".pytest_cache" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "테스트 실행 캐시입니다. 다음 테스트 때 다시 만들어집니다."
+    },
+    {
+      "id": "mypy-cache",
+      "match": { "type": "basename", "value": ".mypy_cache" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "타입 검사 캐시입니다. 다음 검사 때 다시 만들어집니다."
+    },
+    {
+      "id": "gradle-caches",
+      "match": { "type": "glob", "value": "C:\\Users\\*\\.gradle\\caches" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "Gradle 이 내려받은 라이브러리 캐시입니다. 다음 빌드 때 다시 받습니다."
+    },
+    {
+      "id": "nuget-packages",
+      "match": { "type": "glob", "value": "C:\\Users\\*\\.nuget\\packages" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "NuGet 패키지 캐시입니다. 다음 빌드 때 다시 받습니다."
+    },
+    {
+      "id": "cargo-registry",
+      "match": { "type": "glob", "value": "C:\\Users\\*\\.cargo\\registry" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "Rust 크레이트 캐시입니다. 다음 빌드 때 다시 받습니다."
+    },
+    {
+      "id": "npm-cache",
+      "match": { "type": "glob", "value": "C:\\Users\\*\\AppData\\Local\\npm-cache" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "npm 다운로드 캐시입니다. 지워도 설치된 패키지는 그대로이고, 다음 설치가 조금 느려질 뿐입니다."
+    },
+    {
+      "id": "pip-cache",
+      "match": { "type": "glob", "value": "C:\\Users\\*\\AppData\\Local\\pip\\Cache" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "pip 다운로드 캐시입니다. 지워도 설치된 패키지는 그대로입니다."
+    },
+    {
+      "id": "yarn-cache",
+      "match": { "type": "glob", "value": "C:\\Users\\*\\AppData\\Local\\Yarn\\Cache" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "Yarn 다운로드 캐시입니다. 다음 설치 때 다시 받습니다."
+    },
+    {
+      "id": "user-temp",
+      "match": { "type": "glob", "value": "C:\\Users\\*\\AppData\\Local\\Temp" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "프로그램이 만든 임시 파일입니다. 실행 중인 프로그램이 쓰는 파일은 삭제에 실패할 수 있는데, 정상입니다."
+    },
+    {
+      "id": "app-cache",
+      "match": { "type": "glob", "value": "C:\\Users\\*\\AppData\\Local\\*\\Cache" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "프로그램 캐시입니다. 지우면 해당 프로그램의 첫 실행이 조금 느려질 뿐입니다."
+    },
+    {
+      "id": "app-code-cache",
+      "match": { "type": "glob", "value": "C:\\Users\\*\\AppData\\Local\\*\\Code Cache" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "프로그램이 만든 코드 캐시입니다. 자동으로 다시 생성됩니다."
+    },
+    {
+      "id": "windows-temp",
+      "match": { "type": "path", "value": "C:\\Windows\\Temp" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "시스템 임시 파일입니다. 사용 중인 파일은 삭제되지 않고 건너뜁니다."
+    },
+    {
+      "id": "windows-update-download",
+      "match": { "type": "path", "value": "C:\\Windows\\SoftwareDistribution\\Download" },
+      "grade": "reclaimable",
+      "label": "재생성 가능",
+      "explain": "이미 설치된 Windows 업데이트의 설치 파일 잔여물입니다. 필요하면 다시 내려받습니다."
+    }
+  ]
+}

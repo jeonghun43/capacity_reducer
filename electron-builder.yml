@@ -1,0 +1,35 @@
+appId: com.reduce-capacity.app
+productName: 디스크 용량 관리
+copyright: Copyright (c) 2026
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - out/**/*
+  - package.json
+
+# 안전 규칙은 앱 바깥에 두어야 한다 (FR-025).
+# asar 안에 넣으면 사용자가 새 캐시 위치를 추가할 때 앱을 다시 빌드해야 한다.
+extraResources:
+  - from: resources/rules.json
+    to: rules.json
+
+asar: true
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  # 관리자 권한을 요구하지 않는다 (FR-010).
+  # 승격을 걸면 매 실행마다 UAC 가 뜨고, 얻는 것은 몇 개의 시스템 폴더 크기뿐이다.
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 디스크 용량 관리
